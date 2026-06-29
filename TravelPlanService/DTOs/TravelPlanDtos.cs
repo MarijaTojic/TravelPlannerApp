@@ -85,6 +85,8 @@ public class ActivityDto
     public string Description { get; set; } = string.Empty;
     public decimal EstimatedCost { get; set; }
     public string Status { get; set; } = string.Empty;
+    public decimal? Latitude { get; set; }
+    public decimal? Longitude { get; set; }
 }
 
 public class CreateActivityDto
@@ -104,6 +106,8 @@ public class CreateActivityDto
 
     public string Status { get; set; } = "planned";
     public int? DestinationId { get; set; }
+    public decimal? Latitude { get; set; }
+    public decimal? Longitude { get; set; }
 }
 
 // ── Checklist ────────────────────────────────────────────

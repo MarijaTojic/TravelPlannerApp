@@ -31,7 +31,6 @@ public class TravelPlan
     public int UserId { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-    // Navigation
     public ICollection<Destination> Destinations { get; set; } = new List<Destination>();
     public ICollection<Activity> Activities { get; set; } = new List<Activity>();
     public ICollection<ChecklistItem> ChecklistItems { get; set; } = new List<ChecklistItem>();
@@ -87,6 +86,13 @@ public class Activity
     [MaxLength(20)]
     public string Status { get; set; } = "planned";
 
+    // Koordinate za mapu
+    [Column(TypeName = "decimal(10,7)")]
+    public decimal? Latitude { get; set; }
+
+    [Column(TypeName = "decimal(10,7)")]
+    public decimal? Longitude { get; set; }
+
     public TravelPlan TravelPlan { get; set; } = null!;
 }
 
@@ -115,7 +121,7 @@ public class ShareToken
     public string Token { get; set; } = string.Empty;
 
     [MaxLength(10)]
-    public string AccessType { get; set; } = "view"; // "view" | "edit"
+    public string AccessType { get; set; } = "view";
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? ExpiresAt { get; set; }

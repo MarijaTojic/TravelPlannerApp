@@ -15,14 +15,14 @@ public class ExpenseDto
 
 public class CreateExpenseDto
 {
-    [Required(ErrorMessage = "Naziv troška je obavezan")]
+    [Required(ErrorMessage = "Naziv troska je obavezan")]
     [MaxLength(200)]
     public string Name { get; set; } = string.Empty;
 
     public string Category { get; set; } = "other";
 
     [Required]
-    [Range(0, double.MaxValue, ErrorMessage = "Iznos ne može biti negativan")]
+    [Range(0, double.MaxValue, ErrorMessage = "Iznos ne moze biti negativan")]
     public decimal Amount { get; set; }
 
     [Required]

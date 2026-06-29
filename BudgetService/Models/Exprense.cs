@@ -13,7 +13,6 @@ public class Expense
 
     [MaxLength(50)]
     public string Category { get; set; } = "other";
-    // transport | accommodation | food | tickets | shopping | other
 
     [Column(TypeName = "decimal(18,2)")]
     public decimal Amount { get; set; }

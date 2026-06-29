@@ -7,6 +7,9 @@
     <Parameter Name="BudgetService_PartitionCount" Value="1" />
     <Parameter Name="BudgetService_MinReplicaSetSize" Value="3" />
     <Parameter Name="BudgetService_TargetReplicaSetSize" Value="3" />
+    <Parameter Name="BudgetService_PartitionCount" Value="1" />
+    <Parameter Name="BudgetService_MinReplicaSetSize" Value="3" />
+    <Parameter Name="BudgetService_TargetReplicaSetSize" Value="3" />
     <Parameter Name="TravelPlanService_InstanceCount" Value="1" />
     <Parameter Name="UserService_InstanceCount" Value="1" />
   </Parameters>

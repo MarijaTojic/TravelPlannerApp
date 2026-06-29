@@ -34,7 +34,7 @@ public interface ITravelPlanService
 
     // Sharing
     Task<ShareResponseDto?> GenerateShareLinkAsync(int planId, string accessType, int userId);
-    Task<TravelPlanDto?> GetSharedPlanAsync(string token);
+    Task<object?> GetSharedPlanAsync(string token);
 }
 
 public class TravelPlanServiceImpl : ITravelPlanService
@@ -211,7 +211,9 @@ public class TravelPlanServiceImpl : ITravelPlanService
             Location = dto.Location,
             Description = dto.Description,
             EstimatedCost = dto.EstimatedCost,
-            Status = dto.Status
+            Status = dto.Status,
+            Latitude = dto.Latitude,
+            Longitude = dto.Longitude
         };
 
         _db.Activities.Add(activity);
@@ -234,6 +236,8 @@ public class TravelPlanServiceImpl : ITravelPlanService
         activity.EstimatedCost = dto.EstimatedCost;
         activity.Status = dto.Status;
         activity.DestinationId = dto.DestinationId;
+        activity.Latitude = dto.Latitude;
+        activity.Longitude = dto.Longitude;
 
         await _db.SaveChangesAsync();
         return MapActivityToDto(activity);
@@ -341,7 +345,7 @@ public class TravelPlanServiceImpl : ITravelPlanService
         };
     }
 
-    public async Task<TravelPlanDto?> GetSharedPlanAsync(string token)
+    public async Task<object?> GetSharedPlanAsync(string token)
     {
         var shareToken = await _db.ShareTokens
             .Include(s => s.TravelPlan)
@@ -353,7 +357,11 @@ public class TravelPlanServiceImpl : ITravelPlanService
         if (shareToken == null) return null;
         if (shareToken.ExpiresAt.HasValue && shareToken.ExpiresAt < DateTime.UtcNow) return null;
 
-        return MapPlanToDto(shareToken.TravelPlan, includeAll: true);
+        return new
+        {
+            plan = MapPlanToDto(shareToken.TravelPlan, includeAll: true),
+            accessType = shareToken.AccessType
+        };
     }
 
     // ── Helpers ──────────────────────────────────────────
@@ -401,7 +409,9 @@ public class TravelPlanServiceImpl : ITravelPlanService
         Location = a.Location,
         Description = a.Description,
         EstimatedCost = a.EstimatedCost,
-        Status = a.Status
+        Status = a.Status,
+        Latitude = a.Latitude,
+        Longitude = a.Longitude
     };
 
     private static ChecklistItemDto MapChecklistToDto(ChecklistItem c) => new()

@@ -28,7 +28,6 @@ public class BudgetController : ControllerBase
     public async Task<IActionResult> CreateExpense(int planId, [FromBody] CreateExpenseDto dto)
     {
         if (!ModelState.IsValid) return BadRequest(ModelState);
-
         var expense = await _service.CreateExpenseAsync(planId, dto);
         return Ok(expense);
     }
@@ -37,7 +36,6 @@ public class BudgetController : ControllerBase
     public async Task<IActionResult> UpdateExpense(int planId, int id, [FromBody] CreateExpenseDto dto)
     {
         if (!ModelState.IsValid) return BadRequest(ModelState);
-
         var expense = await _service.UpdateExpenseAsync(planId, id, dto);
         if (expense == null) return NotFound();
         return Ok(expense);
