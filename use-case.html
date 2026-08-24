@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<title>Use Case Dijagram – TravelPlanner</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #f8fafc; margin: 0; padding: 20px; }
+  h1 { text-align: center; color: #1e293b; margin-bottom: 30px; }
+  svg { display: block; margin: 0 auto; background: white; border-radius: 12px;
+        box-shadow: 0 4px 24px rgba(0,0,0,0.10); }
+</style>
+</head>
+<body>
+<h1>Use Case Dijagram – TravelPlanner</h1>
+<svg width="1100" height="900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/>
+    </marker>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#dc2626"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7c3aed"/>
+    </marker>
+    <!-- UML generalizacija: prazna trouglasta strelica -->
+    <marker id="triangleHollow" markerWidth="18" markerHeight="16" refX="16" refY="8" orient="auto">
+      <path d="M0,0 L16,8 L0,16 Z" fill="white" stroke="#dc2626" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- System boundary -->
+  <rect x="220" y="30" width="760" height="810" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="8,4"/>
+  <text x="600" y="58" text-anchor="middle" font-size="17" font-weight="bold" fill="#475569">TravelPlanner System</text>
+
+  <!-- ===== ACTORS ===== -->
+
+  <!-- Gost (neautentifikovan) -->
+  <ellipse cx="80" cy="150" rx="22" ry="28" fill="white" stroke="#64748b" stroke-width="2"/>
+  <line x1="80" y1="178" x2="80" y2="230" stroke="#64748b" stroke-width="2"/>
+  <line x1="55" y1="200" x2="105" y2="200" stroke="#64748b" stroke-width="2"/>
+  <line x1="80" y1="230" x2="55" y2="260" stroke="#64748b" stroke-width="2"/>
+  <line x1="80" y1="230" x2="105" y2="260" stroke="#64748b" stroke-width="2"/>
+  <text x="80" y="282" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Gost</text>
+
+  <!-- Korisnik -->
+  <ellipse cx="80" cy="450" rx="22" ry="28" fill="white" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="80" y1="478" x2="80" y2="530" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="55" y1="500" x2="105" y2="500" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="80" y1="530" x2="55" y2="560" stroke="#2563eb" stroke-width="2.5"/>
+  <line x1="80" y1="530" x2="105" y2="560" stroke="#2563eb" stroke-width="2.5"/>
+  <text x="80" y="582" text-anchor="middle" font-size="13" font-weight="bold" fill="#2563eb">Korisnik</text>
+
+  <!-- Admin -->
+  <ellipse cx="1055" cy="300" rx="22" ry="28" fill="white" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="1055" y1="328" x2="1055" y2="380" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="1030" y1="350" x2="1080" y2="350" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="1055" y1="380" x2="1030" y2="410" stroke="#dc2626" stroke-width="2.5"/>
+  <line x1="1055" y1="380" x2="1080" y2="410" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="1055" y="432" text-anchor="middle" font-size="13" font-weight="bold" fill="#dc2626">Admin</text>
+
+  <!-- Gost sa linkom -->
+  <ellipse cx="1055" cy="640" rx="22" ry="28" fill="white" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="1055" y1="668" x2="1055" y2="720" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="1030" y1="690" x2="1080" y2="690" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="1055" y1="720" x2="1030" y2="750" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="1055" y1="720" x2="1080" y2="750" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1055" y="772" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">Gost (link)</text>
+
+  <!-- ===== USE CASES: Gost ===== -->
+  <ellipse cx="420" cy="150" rx="100" ry="27" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="420" y="146" text-anchor="middle" font-size="12" fill="#0c4a6e">Registracija</text>
+  <text x="420" y="160" text-anchor="middle" font-size="12" fill="#0c4a6e">korisnika</text>
+
+  <ellipse cx="420" cy="218" rx="100" ry="27" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+  <text x="420" y="214" text-anchor="middle" font-size="12" fill="#0c4a6e">Logovanje</text>
+  <text x="420" y="228" text-anchor="middle" font-size="12" fill="#0c4a6e">korisnika</text>
+
+  <!-- ===== USE CASES: Korisnik (8) ===== -->
+  <ellipse cx="590" cy="300" rx="122" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="590" y="296" text-anchor="middle" font-size="12" fill="#1e3a8a">Kreiranje / pregled /</text>
+  <text x="590" y="310" text-anchor="middle" font-size="12" fill="#1e3a8a">izmjena / brisanje plana</text>
+
+  <ellipse cx="590" cy="368" rx="122" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="590" y="364" text-anchor="middle" font-size="12" fill="#1e3a8a">Upravljanje</text>
+  <text x="590" y="378" text-anchor="middle" font-size="12" fill="#1e3a8a">destinacijama</text>
+
+  <ellipse cx="590" cy="436" rx="122" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="590" y="432" text-anchor="middle" font-size="12" fill="#1e3a8a">Planiranje aktivnosti</text>
+  <text x="590" y="446" text-anchor="middle" font-size="12" fill="#1e3a8a">po danima (kalendar)</text>
+
+  <ellipse cx="590" cy="504" rx="122" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="590" y="500" text-anchor="middle" font-size="12" fill="#1e3a8a">Evidencija troškova</text>
+  <text x="590" y="514" text-anchor="middle" font-size="12" fill="#1e3a8a">i praćenje budžeta</text>
+
+  <ellipse cx="590" cy="572" rx="122" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="590" y="568" text-anchor="middle" font-size="12" fill="#1e3a8a">Packing lista</text>
+  <text x="590" y="582" text-anchor="middle" font-size="12" fill="#1e3a8a">(checklist)</text>
+
+  <ellipse cx="590" cy="640" rx="122" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="590" y="636" text-anchor="middle" font-size="12" fill="#1e3a8a">Pregled kompletnog</text>
+  <text x="590" y="650" text-anchor="middle" font-size="12" fill="#1e3a8a">plana putovanja</text>
+
+  <ellipse cx="590" cy="708" rx="122" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="590" y="704" text-anchor="middle" font-size="12" fill="#1e3a8a">Dijeljenje plana</text>
+  <text x="590" y="718" text-anchor="middle" font-size="12" fill="#1e3a8a">(QR kod, VIEW/EDIT)</text>
+
+  <ellipse cx="590" cy="776" rx="122" ry="27" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="590" y="772" text-anchor="middle" font-size="12" fill="#1e3a8a">Izmjena dijeljenog plana</text>
+  <text x="590" y="786" text-anchor="middle" font-size="12" fill="#1e3a8a">(EDIT token, uz prijavu)</text>
+
+  <!-- ===== USE CASES: Admin ===== -->
+  <ellipse cx="850" cy="270" rx="120" ry="27" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="850" y="266" text-anchor="middle" font-size="12" fill="#7f1d1d">Pregled svih</text>
+  <text x="850" y="280" text-anchor="middle" font-size="12" fill="#7f1d1d">korisnika</text>
+
+  <ellipse cx="850" cy="338" rx="120" ry="27" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="850" y="334" text-anchor="middle" font-size="12" fill="#7f1d1d">Upravljanje nalozima</text>
+  <text x="850" y="348" text-anchor="middle" font-size="12" fill="#7f1d1d">(deaktivacija korisnika)</text>
+
+  <!-- ===== USE CASES: Gost (link) ===== -->
+  <ellipse cx="850" cy="640" rx="120" ry="27" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="850" y="636" text-anchor="middle" font-size="12" fill="#4c1d95">Pregled dijeljenog</text>
+  <text x="850" y="650" text-anchor="middle" font-size="12" fill="#4c1d95">plana (token)</text>
+
+  <!-- ===== ARROWS: Gost ===== -->
+  <line x1="102" y1="145" x2="318" y2="150" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="102" y1="158" x2="318" y2="215" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ===== ARROWS: Korisnik (8) ===== -->
+  <line x1="102" y1="435" x2="466" y2="305" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="102" y1="442" x2="466" y2="370" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="102" y1="449" x2="466" y2="436" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="102" y1="456" x2="466" y2="502" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="102" y1="463" x2="466" y2="568" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="102" y1="470" x2="466" y2="634" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="102" y1="477" x2="466" y2="702" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+  <line x1="102" y1="484" x2="466" y2="770" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrowBlue)"/>
+
+  <!-- ===== ARROWS: Admin → svoje funkcije ===== -->
+  <line x1="1033" y1="292" x2="972" y2="275" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+  <line x1="1033" y1="308" x2="972" y2="335" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+
+  <!-- ===== GENERALIZACIJA: Admin ▷ Korisnik (puna linija, prazna trouglasta strelica) ===== -->
+  <polyline points="1055,445 1055,870 80,870 80,592"
+            fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#triangleHollow)"/>
+  <text x="565" y="862" text-anchor="middle" font-size="11.5" fill="#dc2626" font-style="italic">
+    generalizacija — Admin nasljeđuje sve funkcionalnosti Korisnika
+  </text>
+
+  <!-- ===== ARROWS: Gost (link) ===== -->
+  <line x1="1033" y1="640" x2="972" y2="640" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#arrowPurple)"/>
+
+  <!-- Legend -->
+  <rect x="232" y="70" width="330" height="56" rx="8" fill="white" stroke="#e2e8f0" stroke-width="1"/>
+  <rect x="244" y="82" width="18" height="12" rx="3" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="267" y="93" font-size="11" fill="#0c4a6e">Gost (neautentifikovan)</text>
+  <rect x="244" y="100" width="18" height="12" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="267" y="111" font-size="11" fill="#1e3a8a">Korisnik (JWT)</text>
+  <rect x="392" y="82" width="18" height="12" rx="3" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="415" y="93" font-size="11" fill="#7f1d1d">Admin (JWT + rola)</text>
+  <rect x="392" y="100" width="18" height="12" rx="3" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="415" y="111" font-size="11" fill="#4c1d95">Gost sa linkom (share token)</text>
+</svg>
+</body>
+</html>
