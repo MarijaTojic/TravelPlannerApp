@@ -198,4 +198,15 @@ public class TravelPlansController : ControllerBase
         if (result == null) return NotFound(new { message = "Nevažeći ili istekao link" });
         return Ok(result);
     }
+
+    [HttpPut("/api/shared-plans/{token}/activities/{id}")]
+    [Authorize]
+    public async Task<IActionResult> UpdateSharedActivity(string token, int id, [FromBody] SharedActivityUpdateDto dto)
+    {
+        if (!ModelState.IsValid) return BadRequest(ModelState);
+
+        var result = await _service.UpdateActivitySharedAsync(token, id, dto);
+        if (result == null) return NotFound(new { message = "Nevažeći link, istekao link ili nedozvoljena operacija" });
+        return Ok(result);
+    }
 }

@@ -110,6 +110,18 @@ public class CreateActivityDto
     public decimal? Longitude { get; set; }
 }
 
+public class SharedActivityUpdateDto
+{
+    [Required, MaxLength(200)]
+    public string Name { get; set; } = string.Empty;
+    public string Time { get; set; } = string.Empty;
+    public string Location { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public string Status { get; set; } = "planned";
+    [Range(0, double.MaxValue)]
+    public decimal EstimatedCost { get; set; }
+}
+
 // ── Checklist ────────────────────────────────────────────
 public class ChecklistItemDto
 {

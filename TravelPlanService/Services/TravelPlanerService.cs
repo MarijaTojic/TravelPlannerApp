@@ -35,6 +35,8 @@ public interface ITravelPlanService
     // Sharing
     Task<ShareResponseDto?> GenerateShareLinkAsync(int planId, string accessType, int userId);
     Task<object?> GetSharedPlanAsync(string token);
+
+    Task<ActivityDto?> UpdateActivitySharedAsync(string token, int activityId, SharedActivityUpdateDto dto);
 }
 
 public class TravelPlanServiceImpl : ITravelPlanService
@@ -362,6 +364,33 @@ public class TravelPlanServiceImpl : ITravelPlanService
             plan = MapPlanToDto(shareToken.TravelPlan, includeAll: true),
             accessType = shareToken.AccessType
         };
+    }
+
+    public async Task<ActivityDto?> UpdateActivitySharedAsync(string token, int activityId, SharedActivityUpdateDto dto)
+    {
+       
+        var shareToken = await _db.ShareTokens
+            .FirstOrDefaultAsync(s => s.Token == token);
+
+        if (shareToken == null) return null;
+        if (shareToken.ExpiresAt.HasValue && shareToken.ExpiresAt < DateTime.UtcNow) return null;
+        if (!string.Equals(shareToken.AccessType, "edit", StringComparison.OrdinalIgnoreCase)) return null;
+
+       
+        var activity = await _db.Activities
+            .FirstOrDefaultAsync(a => a.Id == activityId && a.TravelPlanId == shareToken.TravelPlanId);
+        if (activity == null) return null;
+
+        
+        activity.Name = dto.Name;
+        activity.Time = dto.Time;
+        activity.Location = dto.Location;
+        activity.Description = dto.Description;
+        activity.Status = dto.Status;
+        activity.EstimatedCost = dto.EstimatedCost;
+
+        await _db.SaveChangesAsync();
+        return MapActivityToDto(activity);
     }
 
     // ── Helpers ──────────────────────────────────────────
