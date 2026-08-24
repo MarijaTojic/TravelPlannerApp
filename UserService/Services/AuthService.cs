@@ -86,7 +86,7 @@ public class AuthService : IAuthService
         var user = await _db.Users.FindAsync(userId);
         if (user != null)
         {
-            user.IsActive = false; // Soft delete
+            user.IsActive = false; 
             await _db.SaveChangesAsync();
         }
     }

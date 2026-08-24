@@ -53,7 +53,7 @@ public class BudgetServiceImpl : IBudgetService
         _db.Expenses.Add(expense);
         await _db.SaveChangesAsync();
 
-        // Invalidate Reliable Dictionary cache
+       
         await InvalidateCacheAsync(planId);
 
         return MapToDto(expense);
@@ -92,7 +92,7 @@ public class BudgetServiceImpl : IBudgetService
 
     public async Task<BudgetSummaryDto> GetBudgetSummaryAsync(int planId, decimal totalBudget)
     {
-        // 1. Pokusaj ucitati iz Reliable Dictionary (Stateful cache)
+      
         if (_stateManager != null)
         {
             var cached = await GetFromCacheAsync(planId);
@@ -104,7 +104,6 @@ public class BudgetServiceImpl : IBudgetService
             }
         }
 
-        // 2. Ucitaj iz SQL baze
         var expenses = await _db.Expenses
             .Where(e => e.TravelPlanId == planId)
             .ToListAsync();
@@ -122,14 +121,13 @@ public class BudgetServiceImpl : IBudgetService
             ExpensesByCategory = byCategory
         };
 
-        // 3. Sacuvaj u Reliable Dictionary za sljedeci poziv
         if (_stateManager != null)
             await SaveToCacheAsync(planId, summary);
 
         return summary;
     }
 
-    // ── Reliable Collections (Stateful dio) ──────────────
+  
 
     private async Task<BudgetSummaryDto?> GetFromCacheAsync(int planId)
     {
