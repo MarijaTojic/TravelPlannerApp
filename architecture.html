@@ -141,7 +141,7 @@
 <body>
 
 <h1>ARHITEKTURA TRAVEL PLANNER SISTEMA</h1>
-<p class="subtitle">ASP.NET Core Web API &nbsp;·&nbsp; React (Vite/CRA) &nbsp;·&nbsp; Microsoft SQL Server</p>
+<p class="subtitle">ASP.NET Core Web API &nbsp;·&nbsp; React (Vite) &nbsp;·&nbsp; Microsoft SQL Server</p>
 
 <div class="main-grid">
 
@@ -150,13 +150,13 @@
     <div class="info-box">
       <strong>Frontend</strong> služi za korisnički interfejs (React).<br><br>
       <strong>Backend</strong> sadrži poslovnu logiku, validaciju i rad sa bazom.<br><br>
-      <strong>SQL Server</strong> čuva podatke, jedna zajednička baza za sve servise.<br><br>
+      <strong>SQL Server</strong> čuva podatke — svaki servis ima sopstvenu bazu (UserDb, TravelDb, BudgetDb).<br><br>
       Frontend nikada direktno ne pristupa bazi.
     </div>
     <div class="note-box">
       <strong>VAŽNE NAPOMENE</strong>
       Gost gleda dijeljeni plan bez prijave; za izmjenu je potrebna prijava (JWT).<br><br>
-      Brisanjem plana kaskadno se brišu sve destinacije, aktivnosti, troškovi i checklist stavke.
+      Brisanjem plana kaskadno se brišu destinacije, aktivnosti, checklist stavke i share tokeni (ON DELETE CASCADE). Troškovi žive u zasebnom servisu (BudgetService).
     </div>
   </div>
 
@@ -166,7 +166,7 @@
     <!-- Frontend -->
     <div class="node node-frontend">
       <div class="node-title">Frontend</div>
-      <div class="node-sub">React · Context API · TypeScript</div>
+      <div class="node-sub">React (Vite) · Context API · JavaScript</div>
     </div>
 
     <!-- Arrow down split -->
@@ -192,12 +192,12 @@
         <div class="node-sub">Auth, korisnici · stateless</div>
       </div>
       <div class="node node-service" style="min-width:155px;">
-        <div class="node-title">TravelService</div>
-        <div class="node-sub">Planovi, dijeljenje · stateful</div>
+        <div class="node-title">TravelPlanService</div>
+        <div class="node-sub">Planovi, dijeljenje · stateless</div>
       </div>
       <div class="node node-service" style="min-width:140px;">
-        <div class="node-title">ExpenseService</div>
-        <div class="node-sub">Troškovi, budžet · stateless</div>
+        <div class="node-title">BudgetService</div>
+        <div class="node-sub">Troškovi, budžet · stateful</div>
       </div>
     </div>
 
@@ -211,15 +211,15 @@
     <!-- DB -->
     <div class="db-row">
       <div class="node node-db" style="min-width:140px;">
-        <div class="node-title">Users</div>
+        <div class="node-title">UserDb</div>
         <div class="node-sub">SQL Server</div>
       </div>
       <div class="node node-db" style="min-width:155px;">
-        <div class="node-title">TravelPlans</div>
+        <div class="node-title">TravelDb</div>
         <div class="node-sub">SQL Server</div>
       </div>
       <div class="node node-db" style="min-width:140px;">
-        <div class="node-title">Expenses</div>
+        <div class="node-title">BudgetDb</div>
         <div class="node-sub">SQL Server</div>
       </div>
     </div>
@@ -233,7 +233,7 @@
       <li>Frontend direktno šalje zahtjeve svakom servisu prema namjeni</li>
       <li>Prosljeđuje Authorization (JWT) header uz svaki zahtjev</li>
       <li>URL-ovi servisa čuvaju se u <code>.env</code> fajlu</li>
-      <li>HTTP pozivi su izolovani u servisnim klasama (authService, travelService, expenseService)</li>
+      <li>HTTP pozivi su izolovani u servisnim klasama (authService, travelPlanService, budgetService)</li>
       <li>Svaki servis samostalno validira JWT token</li>
     </ul>
   </div>
@@ -250,11 +250,11 @@
     </div>
     <div class="legend-item">
       <span class="arrow-legend">→</span>
-      <span>Dapper ORM (Servis → SQL Server)</span>
+      <span>Entity Framework Core (Servis → SQL Server)</span>
     </div>
     <div class="legend-item">
       <div class="db-legend"></div>
-      <span>SQL Server tabela</span>
+      <span>Baza pojedinačnog servisa (database-per-service)</span>
     </div>
     <div class="legend-item">
       <div style="width:28px; height:18px; background:#dbeafe; border:2px solid #60a5fa; border-radius:4px;"></div>
@@ -267,7 +267,7 @@
     <ol>
       <li>Frontend šalje zahtjev TravelService-u (JWT u Authorization headeru)</li>
       <li>TravelService validira token i provjerava vlasništvo nad planom</li>
-      <li>Servis čita/piše podatke u SQL Server bazu putem Dapper-a</li>
+      <li>Servis čita/piše podatke u SQL Server bazu putem Entity Framework Core-a</li>
       <li>Za dijeljeni plan, TravelService generiše token i QR kod</li>
       <li>Gost može pregledati plan putem tokena bez prijave (VIEW pristup)</li>
       <li>Za izmjenu plana putem linka, potreban je EDIT token i prijava</li>
