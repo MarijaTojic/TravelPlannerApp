@@ -12,6 +12,136 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BudgetService", "BudgetService\BudgetService.csproj", "{D74A0B71-BAC8-4FC0-91C2-26AF928AB076}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\.env = ..\frontend\.env
+		..\frontend\.gitignore = ..\frontend\.gitignore
+		..\frontend\eslint.config.js = ..\frontend\eslint.config.js
+		..\frontend\index.html = ..\frontend\index.html
+		..\frontend\package-lock.json = ..\frontend\package-lock.json
+		..\frontend\package.json = ..\frontend\package.json
+		..\frontend\README.md = ..\frontend\README.md
+		..\frontend\vite.config.js = ..\frontend\vite.config.js
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "frontend", "frontend", "{DB5BB0BE-6059-448D-9287-142A042BC92A}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\.env = ..\frontend\.env
+		..\frontend\.gitignore = ..\frontend\.gitignore
+		..\frontend\eslint.config.js = ..\frontend\eslint.config.js
+		..\frontend\index.html = ..\frontend\index.html
+		..\frontend\package-lock.json = ..\frontend\package-lock.json
+		..\frontend\package.json = ..\frontend\package.json
+		..\frontend\README.md = ..\frontend\README.md
+		..\frontend\vite.config.js = ..\frontend\vite.config.js
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "public", "public", "{187E65D7-AB79-40F9-934A-3D323EE0AE53}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\public\favicon.svg = ..\frontend\public\favicon.svg
+		..\frontend\public\icons.svg = ..\frontend\public\icons.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{21825504-09FF-4BC3-A33F-4818357B3CE8}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\App.css = ..\frontend\src\App.css
+		..\frontend\src\App.jsx = ..\frontend\src\App.jsx
+		..\frontend\src\index.css = ..\frontend\src\index.css
+		..\frontend\src\index.html = ..\frontend\src\index.html
+		..\frontend\src\main.jsx = ..\frontend\src\main.jsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "api", "api", "{1253B1CD-A5FF-4358-9A3B-DC9D8D0C859F}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\api\api.js = ..\frontend\src\api\api.js
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "assets", "assets", "{8DE8844D-BCEF-40B8-9245-A18A96D6BDC1}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\assets\hero.png = ..\frontend\src\assets\hero.png
+		..\frontend\src\assets\react.svg = ..\frontend\src\assets\react.svg
+		..\frontend\src\assets\vite.svg = ..\frontend\src\assets\vite.svg
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "components", "components", "{B92583E1-2079-4C45-8B20-BD368D365FB0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "context", "context", "{FED07246-E6FA-45C8-BFE2-0449FEF1C1CE}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\context\AuthContext.jsx = ..\frontend\src\context\AuthContext.jsx
+		..\frontend\src\context\TravelPlanContext.jsx = ..\frontend\src\context\TravelPlanContext.jsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "models", "models", "{83B09680-3492-488C-BC7C-1DE90E7004A8}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\models\index.js = ..\frontend\src\models\index.js
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "pages", "pages", "{3B214A7A-CA69-4B95-90B0-F9A872972CC6}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\pages\AdminPage.jsx = ..\frontend\src\pages\AdminPage.jsx
+		..\frontend\src\pages\AuthPages.css = ..\frontend\src\pages\AuthPages.css
+		..\frontend\src\pages\DashboardPage.css = ..\frontend\src\pages\DashboardPage.css
+		..\frontend\src\pages\DashBoardPage.jsx = ..\frontend\src\pages\DashBoardPage.jsx
+		..\frontend\src\pages\LoginPage.jsx = ..\frontend\src\pages\LoginPage.jsx
+		..\frontend\src\pages\RegisterPage.jsx = ..\frontend\src\pages\RegisterPage.jsx
+		..\frontend\src\pages\SharedPlanPage.jsx = ..\frontend\src\pages\SharedPlanPage.jsx
+		..\frontend\src\pages\TripDetailPage.css = ..\frontend\src\pages\TripDetailPage.css
+		..\frontend\src\pages\TripDetailPage.jsx = ..\frontend\src\pages\TripDetailPage.jsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "services", "services", "{ABDA8C25-BDC2-4D13-9102-6C01889FFA29}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\services\apiService.js = ..\frontend\src\services\apiService.js
+		..\frontend\src\services\authService.js = ..\frontend\src\services\authService.js
+		..\frontend\src\services\budgetService.js = ..\frontend\src\services\budgetService.js
+		..\frontend\src\services\travelPlanService.js = ..\frontend\src\services\travelPlanService.js
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "activities", "activities", "{D489A7FE-F9DD-4B6F-91F7-5FA850F1389E}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\components\activities\ActivitiesTab.css = ..\frontend\src\components\activities\ActivitiesTab.css
+		..\frontend\src\components\activities\ActivitiesTab.jsx = ..\frontend\src\components\activities\ActivitiesTab.jsx
+		..\frontend\src\components\activities\ActivityFormModal.jsx = ..\frontend\src\components\activities\ActivityFormModal.jsx
+		..\frontend\src\components\activities\MapTab.css = ..\frontend\src\components\activities\MapTab.css
+		..\frontend\src\components\activities\MapTab.jsx = ..\frontend\src\components\activities\MapTab.jsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "budget", "budget", "{541F554C-9198-49F9-991C-C797DC57B968}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\components\budget\BudgetTab.css = ..\frontend\src\components\budget\BudgetTab.css
+		..\frontend\src\components\budget\BudgetTab.jsx = ..\frontend\src\components\budget\BudgetTab.jsx
+		..\frontend\src\components\budget\ExpenseFormModal.jsx = ..\frontend\src\components\budget\ExpenseFormModal.jsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "checklist", "checklist", "{473E36CE-FB6A-4EFD-9003-5C8C91ABCDD9}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\components\checklist\ChecklistTab.css = ..\frontend\src\components\checklist\ChecklistTab.css
+		..\frontend\src\components\checklist\ChecklistTab.jsx = ..\frontend\src\components\checklist\ChecklistTab.jsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "destinations", "destinations", "{641C354B-958D-4458-B742-CBE4E2A50E5C}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\components\destinations\DestinationFormModal.jsx = ..\frontend\src\components\destinations\DestinationFormModal.jsx
+		..\frontend\src\components\destinations\DestinationsTab.css = ..\frontend\src\components\destinations\DestinationsTab.css
+		..\frontend\src\components\destinations\DestinationsTab.jsx = ..\frontend\src\components\destinations\DestinationsTab.jsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "layout", "layout", "{B2A1A425-589A-4535-948A-7303D63B8731}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\components\layout\Layout.css = ..\frontend\src\components\layout\Layout.css
+		..\frontend\src\components\layout\Layout.jsx = ..\frontend\src\components\layout\Layout.jsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "shared", "shared", "{A136BF88-5B23-4FCB-903A-EE4FC4430ECA}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\components\shared\SharedModal.jsx = ..\frontend\src\components\shared\SharedModal.jsx
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "trips", "trips", "{20291C64-DA96-44F9-BA59-03ACC6C80D44}"
+	ProjectSection(SolutionItems) = preProject
+		..\frontend\src\components\trips\TripCard.css = ..\frontend\src\components\trips\TripCard.css
+		..\frontend\src\components\trips\TripCard.jsx = ..\frontend\src\components\trips\TripCard.jsx
+		..\frontend\src\components\trips\TripFormModal.jsx = ..\frontend\src\components\trips\TripFormModal.jsx
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -60,6 +190,24 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{187E65D7-AB79-40F9-934A-3D323EE0AE53} = {DB5BB0BE-6059-448D-9287-142A042BC92A}
+		{21825504-09FF-4BC3-A33F-4818357B3CE8} = {DB5BB0BE-6059-448D-9287-142A042BC92A}
+		{1253B1CD-A5FF-4358-9A3B-DC9D8D0C859F} = {21825504-09FF-4BC3-A33F-4818357B3CE8}
+		{8DE8844D-BCEF-40B8-9245-A18A96D6BDC1} = {21825504-09FF-4BC3-A33F-4818357B3CE8}
+		{B92583E1-2079-4C45-8B20-BD368D365FB0} = {21825504-09FF-4BC3-A33F-4818357B3CE8}
+		{FED07246-E6FA-45C8-BFE2-0449FEF1C1CE} = {21825504-09FF-4BC3-A33F-4818357B3CE8}
+		{83B09680-3492-488C-BC7C-1DE90E7004A8} = {21825504-09FF-4BC3-A33F-4818357B3CE8}
+		{3B214A7A-CA69-4B95-90B0-F9A872972CC6} = {21825504-09FF-4BC3-A33F-4818357B3CE8}
+		{ABDA8C25-BDC2-4D13-9102-6C01889FFA29} = {21825504-09FF-4BC3-A33F-4818357B3CE8}
+		{D489A7FE-F9DD-4B6F-91F7-5FA850F1389E} = {B92583E1-2079-4C45-8B20-BD368D365FB0}
+		{541F554C-9198-49F9-991C-C797DC57B968} = {B92583E1-2079-4C45-8B20-BD368D365FB0}
+		{473E36CE-FB6A-4EFD-9003-5C8C91ABCDD9} = {B92583E1-2079-4C45-8B20-BD368D365FB0}
+		{641C354B-958D-4458-B742-CBE4E2A50E5C} = {B92583E1-2079-4C45-8B20-BD368D365FB0}
+		{B2A1A425-589A-4535-948A-7303D63B8731} = {B92583E1-2079-4C45-8B20-BD368D365FB0}
+		{A136BF88-5B23-4FCB-903A-EE4FC4430ECA} = {B92583E1-2079-4C45-8B20-BD368D365FB0}
+		{20291C64-DA96-44F9-BA59-03ACC6C80D44} = {B92583E1-2079-4C45-8B20-BD368D365FB0}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {DF2604FC-B6A3-4E50-943B-8C925700B747}

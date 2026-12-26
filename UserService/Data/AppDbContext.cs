@@ -19,7 +19,7 @@ public class AppDbContext : DbContext
             e.Property(u => u.Role).HasDefaultValue("user");
         });
 
-        // Seed admin user
+     
         modelBuilder.Entity<User>().HasData(new User
         {
             Id = 1,
