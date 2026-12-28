@@ -1,0 +1,42 @@
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+.dashboard-title {
+  font-size: 30px;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+.dashboard-sub { color: var(--gray-400); font-size: 14px; }
+.dashboard-loading {
+  display: flex; justify-content: center; padding: 80px;
+}
+.dashboard-empty {
+  text-align: center;
+  padding: 80px 24px;
+  color: var(--gray-400);
+}
+.dashboard-empty h3 {
+  font-size: 22px;
+  color: var(--gray-600);
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+}
+.dashboard-section { margin-bottom: 40px; }
+.dashboard-section-title {
+  font-size: 18px;
+  color: var(--gray-600);
+  font-family: var(--font-body);
+  font-weight: 600;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-size: 12px;
+}
+.trips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}

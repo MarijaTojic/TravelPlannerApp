@@ -1,0 +1,49 @@
+.trip-hero {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a5c 100%);
+  border-radius: var(--radius-lg);
+  padding: 32px 36px;
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+.trip-hero-title {
+  font-size: 32px;
+  color: white;
+  margin-bottom: 8px;
+}
+.trip-hero-desc {
+  color: rgba(255,255,255,.65);
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.trip-hero-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: rgba(255,255,255,.75);
+}
+.trip-hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.trip-overview { margin-top: 4px; }
+.overview-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 14px;
+}
+.overview-row span { color: var(--gray-400); }
+.overview-row strong { color: var(--navy); }
+.overview-row:last-child { border-bottom: none; }
+
+@media (max-width: 768px) {
+  .trip-hero { flex-direction: column; align-items: flex-start; }
+  .trip-hero-title { font-size: 24px; }
+}
